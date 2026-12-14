@@ -66,6 +66,7 @@ We created `feature/on-demand-multi-resolution` from `development` and merged `f
 Download [`places.gpkg`](https://myhz.sharepoint.com/:u:/r/teams/SE5-Complexproject/Shared%20Documents/General/places.gpkg?d=w59603683feb2445aad2b3c3cccf54a2e&csf=1&web=1&e=32n6bM) from the team’s SharePoint and save it at `data/zeeland/places.gpkg` in your local project. The layer is named `places`.
 
 The file contains the official names and boundaries of 127 places in Zeeland, including Vlissingen and Middelburg. When a user selects a place, the app uses its boundary to find the overlapping PET tiles.
+**Where the file came from.** We downloaded the official place boundaries from [Kadaster’s BAG `woonplaats` dataset on PDOK](https://api.pdok.nl/kadaster/bag/ogc/v2/collections/woonplaats?f=html&lang=nl) and filtered them to Zeeland. We kept each place’s official ID, name, and boundary, then used GDAL (`ogr2ogr`) to export them as `places.gpkg` in RD New (EPSG:28992). The file contains 127 places. It is already prepared, so the team can download it and use it directly.
 
 ### 2. Connect the file to the native 2 m Zeeland baseline
 
