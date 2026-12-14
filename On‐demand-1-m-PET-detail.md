@@ -61,15 +61,11 @@ We created `feature/on-demand-multi-resolution` from `development` and merged `f
 
 ## What we need to do for the full Zeeland setup
 
-### 1. Prepare the place boundary file once
+### 1. Download the Zeeland place boundary file
 
-We can prepare this file separately from the large Zeeland PET dataset. It only contains place names, IDs, and boundary shapes.
+Download [`places.gpkg`](https://myhz.sharepoint.com/:u:/r/teams/SE5-Complexproject/Shared%20Documents/General/places.gpkg?d=w59603683feb2445aad2b3c3cccf54a2e&csf=1&web=1&e=32n6bM) from the team’s SharePoint and save it at `data/zeeland/places.gpkg` in your local project. The layer is named `places`.
 
-1. Get the [official BAG place boundaries from PDOK](https://api.pdok.nl/kadaster/bag/ogc/v2/collections/woonplaats?f=html&lang=nl), or reuse a suitable file if the team already has one.
-2. Keep the records for Zeeland. If using the paginated endpoint, include all relevant pages.
-3. In QGIS, keep one valid polygon or multipolygon per place. Copy the BAG identifier into `place_id` and the place name into `name`.
-4. Export to **`places.gpkg`**, layer **`places`**, in **EPSG:28992**.
-5. Check that the file includes **Vlissingen** and **Middelburg**, then share it with the team. Put it at **`data/zeeland/places.gpkg`** on the machine that will run the feature.
+The file contains the official names and boundaries of 127 places in Zeeland, including Vlissingen and Middelburg. When a user selects a place, the app uses its boundary to find the overlapping PET tiles.
 
 ### 2. Connect the file to the native 2 m Zeeland baseline
 
